@@ -1,0 +1,65 @@
+{
+  "name": "regionfold",
+  "displayName": "RegionFold",
+  "description": "Automatically folds specified code regions when opening files in VS Code.",
+  "version": "1.0.0",
+  "publisher": "ultraaryan10",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onLanguage:csharp",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:java",
+    "onLanguage:python"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "regionFold.foldRegions",
+        "title": "Fold Regions",
+        "category": "RegionFold"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "RegionFold Configuration",
+      "properties": {
+        "regionFold.regionNames": {
+          "type": "array",
+          "default": [
+            "TEMPLATE",
+            "DEBUG"
+          ],
+          "description": "List of region names to fold automatically (case-sensitive)."
+        },
+        "regionFold.foldOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically fold regions when opening files."
+        },
+        "regionFold.delay": {
+          "type": "number",
+          "default": 200,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Delay in milliseconds before folding regions (helps ensure editor is ready)."
+        }
+      }
+    }
+  },
+  "scripts": {},
+  "categories": [
+    "Other"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aryan10/regionfold"
+  }
+}
