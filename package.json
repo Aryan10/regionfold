@@ -2,7 +2,7 @@
   "name": "regionfold",
   "displayName": "RegionFold",
   "description": "Automatically folds specified code regions when opening files in VS Code.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "ultraaryan10",
   "engines": {
     "vscode": "^1.50.0"

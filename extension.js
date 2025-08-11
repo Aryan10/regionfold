@@ -60,13 +60,28 @@ function foldRegions(editor) {
     // Apply folding with configurable delay to ensure editor is ready
     if (foldingRanges.length > 0) {
       setTimeout(() => {
-        foldingRanges.forEach((range) => {
-          const startPos = new vscode.Position(range.start, 0);
-          const endPos = new vscode.Position(range.end, 0);
-          const selection = new vscode.Selection(startPos, endPos);
+        // Save the current cursor position and selection
+        const originalSelection = editor.selection;
 
-          editor.selection = selection;
-          vscode.commands.executeCommand("editor.fold");
+        // Process each region for folding
+        foldingRanges.forEach((range, index) => {
+          setTimeout(() => {
+            const startPos = new vscode.Position(range.start, 0);
+            const endPos = new vscode.Position(range.end, 0);
+            const selection = new vscode.Selection(startPos, endPos);
+
+            // Temporarily set selection for folding
+            editor.selection = selection;
+            vscode.commands.executeCommand("editor.fold").then(() => {
+              // Restore original selection after each fold operation
+              if (index === foldingRanges.length - 1) {
+                // This is the last region, restore the selection
+                setTimeout(() => {
+                  editor.selection = originalSelection;
+                }, 10);
+              }
+            });
+          }, index * 10); // Small delay between each fold to avoid conflicts
         });
       }, delay);
     }
